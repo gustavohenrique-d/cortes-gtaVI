@@ -1,0 +1,57 @@
+{
+  "gerado_em": "2026-11-30T17:00:00-03:00",
+  "total_avaliado": 107,
+  "selecionados": [
+    {
+      "link": "https://www.twitch.tv/deadp47_/clip/SpikyPowerfulDonutBrokeBack-AUeBammUXZ6UtIdh",
+      "criador": "DeadP47_",
+      "fonte": "twitch",
+      "score": 70,
+      "notas": {"pico": 20, "tres_segundos": 17, "saturacao": 17, "titulo": 13, "tracao": 1, "streamer": 2},
+      "pico_base": "clipadores_distintos",
+      "titulo": "CONTROLE DESCONECTOU NA PESCA / E O GRINGO SURTOU KKKKK",
+      "arquetipo": "A",
+      "arquetipo_confianca": "alta",
+      "entrada": "00:00",
+      "saida": "00:30",
+      "por_que": "Dois clipadores distintos (1oveinvain, Fragillez) marcaram o momento, e a transcricao confirma um surto universal: o controle desconecta no minigame de pesca e ele xinga a Sony sem parar, coisa que qualquer um entende sem conhecer o streamer.",
+      "precisa_inspecao_visual": true,
+      "spoiler": false,
+      "obs": "Russo: precisa de legenda PT-BR traduzida (transcricao ja traduzida no candidato). Palavrao pesado do inicio ao fim; a legenda vai carregar isso. A janela do VOD (19757-19813 s, 56 s) existe, mas o clipe de 30 s ja cobre o surto inteiro, entao nao estique. Arquetipo A pelo rage na transcricao; confirmar nos frames que ha facecam (se nao houver, vira tela cheia). Link duplicado do mesmo momento: CourteousFlaccidFennelPeanutButterJellyTime, nao usar os dois."
+    },
+    {
+      "link": "https://www.twitch.tv/yayahuz/clip/ProtectiveFunWasabiKAPOW-W9yb4hAUEEuFqKOu",
+      "criador": "yayahuz",
+      "fonte": "twitch",
+      "score": 69,
+      "notas": {"pico": 15, "tres_segundos": 16, "saturacao": 16, "titulo": 11, "tracao": 9, "streamer": 2},
+      "pico_base": "transcricao",
+      "titulo": "YAYAHUZ JUROU QUE TENTOU / ENTREGAR A MALA KKKKK",
+      "arquetipo": "A",
+      "arquetipo_confianca": "baixa",
+      "entrada": "00:00",
+      "saida": "00:52",
+      "por_que": "A transcricao mostra uma frustracao crescente e clara ('vou apertar devagar e ele faz isso', 'eu juro que nao to fazendo de proposito', 'nunca mais vou desrespeitar quem entrega a mala'). O clipe tem destaque_twitch e um clipador que nao e a propria streamer.",
+      "precisa_inspecao_visual": true,
+      "spoiler": false,
+      "obs": "Clipador unico: o pico se apoia na transcricao, nao no voto do publico. A transcricao nao diz o que e 'a mala' nem qual e a mecanica que falha; confira nos frames se isso fica claro nos 3 primeiros segundos. O clipe tem 52 s e o contexto nao e recuperavel (vod_entrada_s nulo); entrada e saida sao os limites do clipe, porque o .txt nao tem timestamps. Comece onde a primeira falha aparece, nao force o inicio. Arquetipo A provavel (reacao gritada), mas sem confirmacao de facecam."
+    }
+  ],
+  "descartados": [
+    {"link": "https://www.twitch.tv/alanzoka/clip/BoredAlluringCougarArgieB8-YLxWaxRJ6l-wk_ya", "motivo": "Conteudo sexualizado: 'rasgou a calca dele', 'hora da linguica', 'que linguicao'. A agenda ja tem duas reprovacoes do alanzoka por nudez em cutscene. Descarte direto."},
+    {"link": "https://www.twitch.tv/junliee/clip/PlainSnappyDadCoolCat-YgnIc_jxvKg1J4uy", "motivo": "Nudez: titulo e transcricao ('apareceu a bunda de um velho'). Descarte direto."},
+    {"link": "https://www.twitch.tv/ohnepixel/clip/AttractiveWimpyHornetTriHard-dPOkORqaofNntyhv", "motivo": "Nudez/conteudo sexualizado: titulo 'lucia boobs OMG' e o streamer dizendo 'YouTube, YouTube' (nao pode ir ao ar). Descarte direto, mesmo com 3 clipadores distintos."},
+    {"link": "https://www.twitch.tv/bratishkinoff/clip/TrustworthyHorriblePuppyDancingBaby-gcrxHZh9iffjnpDu", "motivo": "Nudez: titulo 'mulher pelada voou'. Descarte direto. Tambem nao tem fala aproveitavel."},
+    {"link": "https://www.twitch.tv/rubius/clip/RespectfulEncouragingDragonflyPunchTrees-XCRsR9nN9FGQLrBF", "motivo": "Score 56, abaixo da barra (pico 18, 3s 8, saturacao 16, titulo 4, tracao 8, streamer 2). Tem 2 clipadores distintos, mas a fala e minima ('pra agua', 'to te empurrando pra esquerda') e o momento e visual: nao da para prometer nada no titulo sem ver. Primeira reserva, se a inspecao visual mostrar um momento claro. Clipe de 11,9 s, contexto recuperavel no VOD."},
+    {"link": "https://www.twitch.tv/calango/clip/TenuousTangentialAlfalfaPeoplesChamp-eqp04o_VO_cCry1A", "motivo": "Score 55, abaixo da barra (pico 10, 3s 10, saturacao 16, titulo 8, tracao 9, streamer 2). A Lucia sai do carro e ele nao entende ('por que ela saiu?'), mas a transcricao nao mostra o que aconteceu; pode ser bug ou ponto da historia. Ignorei os 3 clipes do mesmo momento porque vieram de 1 clipador so. Segunda reserva, depende de inspecao visual."},
+    {"link": "https://www.twitch.tv/quarterjade/clip/WildTallBaboonPanicBasket-9y1Bc03XAd_v3c_H", "motivo": "Score 53, abaixo da barra (pico 18, 3s 8, saturacao 16, titulo 4, tracao 5, streamer 2). Tem 2 clipadores distintos, mas a transcricao ('como eu agacho? vou chorar') nao revela o momento, e o titulo 'jodi wtf' depende de saber quem e Jodi."},
+    {"link": "https://www.twitch.tv/baiano/clip/DelightfulUgliestCucumberPrimeMe-ZBR8CsGMsb01rUUO", "motivo": "Score 50, abaixo da barra (pico 8, 3s 12, saturacao 15, titulo 5, tracao 8, streamer 2). Fala repetitiva ('olha o grau', 'e ai galera'); o momento e visual e a transcricao nao confirma qual manobra foi."},
+    {"link": "https://www.twitch.tv/siegod/clip/BelovedThankfulTriangleNotLikeThis-ca-ZTaa1sT4wmbVq", "motivo": "Score 25 (45 menos 20). 'Aqueci meus pezinhos' so faz sentido para quem acompanha a live; nao ha momento entendivel para quem chega de fora. A tracao 100 nao compensa."},
+    {"link": "https://www.twitch.tv/cellbit/clip/FairSpoopyVelociraptorJebaited-6FhTTv-C5t2QodY8", "motivo": "Score 22 (37 menos 15). A transcricao e audio do jogo, nao fala do streamer, e nao prova pico. Ha 1 clipador so, e o titulo 'Mina' nao diz nada. O Cellbit tambem ja tem 2 cortes pendentes na agenda."},
+    {"link": "https://www.twitch.tv/cellbit/clip/YummyDifferentHabaneroFutureMan-7Cyadhxn-wzwuTmT", "motivo": "Score 25 (40 menos 15). A transcricao e dialogo de NPC, nao reacao do streamer. Ha 1 clipador so, e o titulo ('must have been the wind') nao confirma momento."},
+    {"link": "https://www.twitch.tv/burgaofps/clip/AthleticAdorableSashimiTwitchRPG-KqwFWjgNz1Zlxj30", "motivo": "Score 20 (35 menos 15). Quase sem fala, e o pouco que ha parece audio do jogo. O titulo e o da live, nao o do momento, e ha 1 clipador so."},
+    {"link": "https://www.twitch.tv/fragger_sandropt/clip/AstuteAntsyOwlBudBlast-9qfxTCSZSARzQPni", "motivo": "Score 15 (30 menos 15). Sem transcricao valida (o small saiu incoerente e o medium alucinou), 1 clipador e titulo 'asd'. Possivelmente PT-PT e nao BR."}
+  ],
+  "barra_atingida": true,
+  "o_que_faltou": "1) Os .txt do whisper nao tem timestamps, entao entrada e saida dos selecionados sao os limites do clipe (campos entrada/saida do candidatos.json); o montador deve apertar o inicio pelos frames. 2) O JSON nao tem tamanho de audiencia do streamer (seguidores/media de viewers), entao o criterio 'streamer grande' ficou neutro em 2/5 para todos, em vez de deduzido. 3) Os outros 92 candidatos de candidatos.json nao foram transcritos (transcricao_ok: false) e nao foram julgados um a um: so ha titulo e 1 clipador, o que daria -15 e julgamento so pelo titulo. Nenhum deles reaparece entre os descartados da agenda. 4) O YouTube veio vazio (4 canais sem heatmap). 5) Nenhum candidato BR teve clipadores_distintos >= 2, entao o unico BR selecionado se apoia so na transcricao. 6) Nenhum selecionado foi visto: os dois precisam de inspecao visual, inclusive para checar nudez antes de montar."
+}

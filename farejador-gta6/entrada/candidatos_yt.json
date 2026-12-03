@@ -1,0 +1,20 @@
+{
+  "coletado_em": "2026-11-30T16:12:43-03:00",
+  "fonte": "youtube_heatmap",
+  "janela_horas": 48,
+  "canais_monitorados": 4,
+  "total_candidatos": 0,
+  "diagnostico": [
+    "Lipao Gamer / GTA 6 - Roubando o AEROPORTO da CIDADE! : sem heatmap (video novo demais ou com poucas visualizacoes)",
+    "Lipao Gamer / GTA 6 - Procurando CARROS DO VELOZES na : sem heatmap (video novo demais ou com poucas visualizacoes)",
+    "Lipao Gamer / GTA 6 - Invadido MANSÕES DE LUXO na cida: sem heatmap (video novo demais ou com poucas visualizacoes)",
+    "Lipao Gamer: 0 video(s) com heatmap",
+    "Loud Coringa: 0 video(s) com heatmap",
+    "Paulinho o LOKO: 0 video(s) com heatmap",
+    "BisteconeLive: 0 video(s) com heatmap"
+  ],
+  "candidatos_br": [],
+  "candidatos_internacional": [],
+  "possiveis_reenvios": 0,
+  "nota_para_o_agente": "FONTE YOUTUBE. Estes candidatos NAO vem de clipes: vem do grafico de 'momentos mais revistos' do YouTube. Por isso clipadores_distintos e sempre 0 -- NAO penalize por isso, e nao trate como ausencia de pico. O sinal de pico aqui e pico_heatmap_forca: quantos desvios acima da media aquele trecho foi revisto. Acima de 150 e pico forte; 100 a 150 e moderado. Use esse campo no criterio de pico, no lugar de clipadores_distintos. Nenhum destes tem transcricao ainda nem foi visto por ninguem: TODOS precisam de inspecao visual antes de virar corte. O trecho ja vem com margem antes e depois do pico. REENVIO: se o diagnostico citar POSSIVEL REENVIO, a mesma live esta em dois canais e os picos aparecem duplicados. Escolha um e descarte o outro: sao o mesmo momento."
+}

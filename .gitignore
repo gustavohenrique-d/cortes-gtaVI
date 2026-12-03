@@ -37,3 +37,8 @@ linkbio/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Backups, logs e capturas de inspeção (pesados / locais)
+*.bak
+farejador-gta6/automacao/logs/
+farejador-gta6/frames/

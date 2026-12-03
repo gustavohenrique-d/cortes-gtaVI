@@ -1,0 +1,29 @@
+{
+  "_comentario": "Canais cujas LIVES de GTA 6 viram candidatos. So a aba /streams e olhada: VOD de live e a fonte. Video editado e o corte de outra pessoa - nao se recorta.",
+  "_idioma": "idioma da FALA do canal, nao do pais. Criador BR que faz conteudo em ingles vai como 'en': entra na cota internacional e sai com precisa_legenda_ptbr=true.",
+  "_achar_url": "python coletor_youtube.py --achar \"nome do canal\"  -> mostra a url /channel/ID certa",
+  "canais": [
+    {
+      "nome": "Lipao Gamer",
+      "url": "https://www.youtube.com/@LipaoGamer",
+      "idioma": "pt"
+    },
+    {
+      "nome": "Loud Coringa",
+      "url": "https://www.youtube.com/@LOUDCoringa",
+      "idioma": "pt"
+    },
+    {
+      "nome": "Paulinho o LOKO",
+      "url": "https://www.youtube.com/channel/UCdlJx-w37viXFNq__qZ7ARQ",
+      "idioma": "pt",
+      "_nota": "Canal principal: e onde ficam as lives de GTA 6. NAO adicionar UC7hvsI7ZjjwbFs2TUDpCUDA: so tem vlog e IRL, sem GTA, e nao serve como fonte."
+    },
+    {
+      "nome": "BisteconeLive",
+      "url": "https://www.youtube.com/channel/UCxu6ptkyCUoZj7rsrYYB0GA",
+      "idioma": "pt",
+      "_nota": "Canal de LIVE do Bistecone: e aqui que o GTA VI aparece. O canal principal (UC7c0msgggkLeIW6lwJAy-Ow) as vezes publica a mesma live; se voltar ao GTA e voce adicionar os dois, o aviso POSSIVEL REENVIO marca os titulos repetidos."
+    }
+  ]
+}

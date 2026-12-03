@@ -1,0 +1,40 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python coletor_twitch.py:*)",
+      "Bash(python coletor_youtube.py:*)",
+      "Bash(python coletor_kick.py:*)",
+      "Bash(python -m whisper:*)",
+      "Bash(py -m whisper:*)",
+      "Bash(whisper:*)",
+      "Bash(faster-whisper:*)",
+      "Bash(yt-dlp:*)",
+      "Bash(ffmpeg:*)",
+      "Bash(ffprobe:*)",
+      "Read",
+      "Write",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Agent",
+      "Bash(python normalizar.py:*)",
+      "Task"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Bash(rm:*)",
+      "Bash(del:*)",
+      "Bash(rmdir:*)",
+      "Bash(Remove-Item:*)",
+      "Bash(git push:*)",
+      "Bash(git reset:*)",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(Invoke-WebRequest:*)",
+      "Bash(npm:*)",
+      "Bash(pip:*)",
+      "WebFetch"
+    ]
+  }
+}

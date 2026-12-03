@@ -1,0 +1,11 @@
+{
+  "_comentario": "Canais BR no Kick. O Kick nao informa idioma: sem esta lista, todo clipe sai como internacional.",
+  "_dica": "Use o slug da URL (kick.com/SLUG), em minusculas. Slug errado nao da erro, so joga o clipe na cota internacional. Confira com: python coletor_kick.py --verificar-canais",
+  "canais_br": [
+    "gabepeixe",
+    "kosky"
+  ],
+  "_fora": {
+    "fontinelle": "Nao faz live no Kick. O slug 'fontinelle' existe com 7 seguidores e a busca so achou homonimos (fontinellee, fontinellerj). Nao readicionar sem conferir seguidores."
+  }
+}

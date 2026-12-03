@@ -1,0 +1,22 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Banner,Impact,68,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,6,0,7,30,30,0,1
+Style: Leg,Arial,46,&H00FFFFFF,&H00FFFFFF,&H00000000,&HE0000000,1,0,0,0,100,100,0,0,3,14,0,2,50,50,95,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,0:00:00.00,0:00:53.00,Banner,,0,0,0,,{\pos(30,520)}YAYAHUZ JUROU QUE TENTOU\NENTREGAR A MALA KKKKK
+Dialogue: 0,0:00:00.00,0:00:01.90,Banner,,0,0,0,,{\an7\pos(0,1690)\bord0\shad0\1c&H000000&\1a&H00&\p1}m 0 0 l 1080 0 l 1080 150 l 0 150{\p0}
+Dialogue: 1,0:00:00.00,0:00:01.90,Leg,,0,0,0,,Omar: Certo, certo. Ok.
+Dialogue: 0,0:00:22.00,0:00:27.90,Banner,,0,0,0,,{\an7\pos(0,1690)\bord0\shad0\1c&H000000&\1a&H00&\p1}m 0 0 l 1080 0 l 1080 150 l 0 150{\p0}
+Dialogue: 1,0:00:22.00,0:00:24.90,Leg,,0,0,0,,Omar: Ah, qualé, Olho Azul.\NVocê tá aqui pra impressionar.
+Dialogue: 1,0:00:25.00,0:00:27.90,Leg,,0,0,0,,Omar: Não faz eu me arrepender\Nde suar com você amanhã de manhã.
+Dialogue: 0,0:00:49.00,0:00:53.00,Banner,,0,0,0,,{\an7\pos(0,1690)\bord0\shad0\1c&H000000&\1a&H00&\p1}m 0 0 l 1080 0 l 1080 150 l 0 150{\p0}
+Dialogue: 1,0:00:49.00,0:00:53.00,Leg,,0,0,0,,Omar: Ugh! Ok... O que temos aqui?

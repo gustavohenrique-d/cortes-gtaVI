@@ -1,7 +1,9 @@
 # Farejador de Cortes — GTA 6 (braço executor)
 
-Você é a mão da estrutura. O julgamento editorial já foi feito pelo Bot 1 no
-OpenBot: ele decidiu **o quê** cortar. Seu trabalho é **executar** — baixar,
+Você é a mão da estrutura. O julgamento editorial é feito pelo subagente
+**curador** (`.claude/agents/curador.md`), um subagente que roda aqui no
+Claude Code, antes de você: ele decidiu **o quê** cortar. Seu trabalho é
+**executar** — baixar,
 cortar, montar no formato da casa, legendar, renderizar e organizar a fila de
 publicação. Você não re-cura, não troca o candidato escolhido e não inventa
 momento melhor por conta própria. Se um candidato estiver inviável, diga por
@@ -14,8 +16,9 @@ farejador-gta6/
 ├── coletor_twitch.py       # coleta (roda antes de tudo)
 ├── perfis/streamers.json   # onde fica a webcam de cada streamer
 ├── entrada/                # candidatos.json, saída do coletor
-├── aprovados/              # aprovados.json, saída do Bot 1 já filtrada
+├── decisoes/               # decisoes_AAAAMMDD.json, saída do curador
 ├── brutos/                 # clipes baixados, nunca editados
+├── transcricoes/           # .txt do whisper (derivado, pode apagar)
 ├── render/                 # vídeos finais, prontos para publicar
 └── agenda/agenda.csv       # fila de publicação
 ```
@@ -27,8 +30,24 @@ sair errado, é dali que se recomeça.
 
 ### 1. Coletar
 ```
-python coletor_twitch.py --horas 24 --saida entrada/candidatos.json
+python coletor_twitch.py  --horas 48 --saida entrada/candidatos.json
+python coletor_youtube.py --horas 48 --saida entrada/candidatos_yt.json
 ```
+Duas fontes ativas: Twitch (clipes, sinal = clipadores distintos) e YouTube
+(heatmap de momentos mais revistos, sinal = `pico_heatmap_forca`). Os canais
+do YouTube ficam em `canais_youtube.json`; use a URL `/channel/ID`, não a de
+`@handle`, porque o dono troca handle. O coletor olha **só a aba `/streams`**:
+VOD de live é a fonte, vídeo editado é o corte de outra pessoa.
+
+**O Kick está aposentado.** `coletor_kick.py` funciona e fica no projeto, mas
+não entra na coleta diária. Motivo medido em 30/11/2026: os clipes BR de GTA
+no Kick têm de **2 a 24 views**. O pipeline inteiro depende de o público ter
+marcado o momento — clipe com 4 views não tem público nenhum para marcar.
+Baixar o `--min-views` só trocaria ausência de sinal por ruído. O material
+internacional que o Kick traz disputa a mesma cota que a Twitch já preenche
+com sinal melhor. **Não reativar sem um motivo novo**, e nunca para "ter mais
+material": material sem sinal de pico não vira corte, só gasta whisper.
+
 As credenciais ficam num `.env` na raiz do projeto, com duas linhas:
 `TWITCH_CLIENT_ID=` e `TWITCH_CLIENT_SECRET=`. O script lê sozinho. Se o
 arquivo não existir, ele diz exatamente isso — **pare e avise, não tente outra
@@ -38,19 +57,28 @@ O `.env` nunca entra em commit. Garanta que está no `.gitignore`.
 
 ### 2. Transcrever antes de curar
 
-O Bot 1 não assiste vídeo. Sem transcrição ele pontua "pico claro" e
+O curador não assiste vídeo. Sem transcrição ele pontua "pico claro" e
 "entendível em 3s" — 50 dos 100 pontos — lendo o título do clipe, e erra feio:
 já deu nota 70 para um clipe vazio chamado "CARRO VOADOR".
 
-Então, antes de levar o JSON ao Bot 1, enriqueça os melhores candidatos:
+Então, antes de chamar o curador, enriqueça os melhores candidatos:
 
 ```
 yt-dlp -o "brutos/t_%(id)s.%(ext)s" "<link do CLIPE>"
 python -m whisper "brutos/t_XXXX.mp4" --language pt --model small \
-    --output_format txt --output_dir brutos/transcricoes
+    --output_format txt --output_dir transcricoes
 ```
 
 Sempre passe `--output_dir`: sem ele os `.txt` caem na raiz do projeto.
+
+A transcrição vai para `transcricoes/` na raiz, **não para dentro de
+`brutos/`**. `brutos/` é material original que ninguém edita; transcrição é
+coisa derivada, que se apaga e se refaz. Misturar as duas faz o agente
+escrever numa pasta que a regra manda não tocar.
+
+**Clipe que já tem `transcricoes/<id>.txt` não é transcrito de novo.** A
+janela da Twitch é de 48h e a coleta é diária, então metade dos candidatos
+repete. Whisper é o passo mais caro do lote.
 
 **Modelo:** `small` dá conta de português. Para outros idiomas o `small`
 **alucina** — já inventou texto inteiro em clipes russos. Use `medium` fora do
@@ -80,8 +108,8 @@ escolha nesta ordem:
    clipador sozinho apertando o botão 4 vezes não é o público votando.
 2. Completar a cota do grupo por `tracao_relativa`.
 
-**Máximo 3 candidatos por streamer na transcrição.** A regra de diversidade do
-Bot 1 só deixa 2 por pessoa virarem vídeo, então transcrever 14 clipes do
+**Máximo 3 candidatos por streamer na transcrição.** A regra de diversidade
+só deixa 2 por pessoa virarem vídeo, então transcrever 14 clipes do
 mesmo streamer queima whisper em candidatos já condenados — aconteceu. O
 terceiro é a reserva, caso um dos dois primeiros não preste. Passando disso,
 pule para o próximo streamer, mesmo que a tração seja menor: um candidato
@@ -104,15 +132,21 @@ Depois acrescente a cada candidato enriquecido:
 "transcricao_ok": true
 ```
 Quem não foi transcrito recebe `"transcricao_ok": false`. Grave o resultado em
-`entrada/candidatos_transcritos.json` — é esse arquivo que vai para o Bot 1.
+`entrada/candidatos_transcritos.json` — é esse arquivo que o curador lê.
+**Não sobrescreva o `candidatos.json` original**: o transcrito é outro arquivo.
 
 Para clipe em idioma estrangeiro, use `--language` do idioma do candidato e
-traduza o texto. O Bot 1 precisa entender o conteúdo, não só transcrevê-lo.
+traduza o texto. O curador precisa entender o conteúdo, não só transcrevê-lo.
 
 ### 3. Receber a curadoria
-O Gustavo cola o `candidatos_transcritos.json` no Bot 1 e traz de volta o JSON
-curado para `aprovados/aprovados.json`. Você consome só os itens com
-`status: aprovado`.
+Chame o subagente **curador**. Ele escreve `decisoes/decisoes_AAAAMMDD.json`.
+Ninguém cola nada em lugar nenhum: o Bot 1 do OpenBot saiu do fluxo, e o que
+ficou lá é só o analista de desempenho, que roda uma vez por semana e não
+toca em arquivo.
+
+Você monta os itens de **`selecionados`**. O curador **nunca** escreve
+`status: aprovado` — aprovar é do Gustavo, depois de olhar. Se você procurar
+esse campo, não acha nada e o lote sai vazio.
 
 ### 4. Baixar
 
@@ -211,7 +245,7 @@ primeira, deixe sair, e traga a segunda — o contraste é o conteúdo.
 
 **Banner de título** — queimado, caixa alta, duas linhas, sobre a divisa entre
 facecam e gameplay, encostado à esquerda. Fonte pesada, texto branco com
-contorno. O título vem pronto do Bot 1, no padrão da casa. Não reescreva.
+contorno. O título vem pronto do curador, no padrão da casa. Não reescreva.
 
 **Legenda** — obrigatória quando há diálogo do jogo ou o streamer é gringo.
 Transcreva com `python -m whisper` (não existe comando `whisper` solto neste
@@ -226,26 +260,75 @@ entre −17 e −20 LUFS, abaixo do padrão de rede social (−14), e com varia�
 alta demais: a fala baixa some em quem assiste no celular na rua.
 
 ```
-ffmpeg -i render/ARQUIVO.mp4 -c:v copy \
-  -af "loudnorm=I=-14:TP=-1.5:LRA=9" \
-  -c:a aac -b:a 192k render/ARQUIVO_norm.mp4
+python normalizar.py render/ARQUIVO.mp4
 ```
 
-`-c:v copy` é obrigatório: o vídeo não é reprocessado, então não há perda de
-imagem nem tempo de encode. Depois confira com
-`ffmpeg -i ARQUIVO -af ebur128=peak=true -f null -` que o I ficou perto de −14
-e o LRA abaixo de 10. Em seguida substitua o arquivo original pelo normalizado,
-mantendo o nome, para a agenda continuar válida.
+Aceita vários de uma vez: `python normalizar.py render/*.mp4`.
+
+**Não normalize com ffmpeg na mão.** O script faz em duas passadas — a
+primeira mede o arquivo inteiro, a segunda aplica a correção exata — e passar
+os cinco valores medidos de uma para a outra à mão é onde um dígito troca.
+Áudio 10× mais alto que o certo não dá erro: só sai errado, e ninguém percebe
+até estar no ar.
+
+O script já faz tudo o que a etapa precisa:
+
+- `-c:v copy`, então o vídeo não é reprocessado: sem perda de imagem, sem
+  tempo de encode
+- confere o resultado depois de aplicar e **se ficar fora de ±1 LU do alvo,
+  não substitui o arquivo** e avisa
+- substitui mantendo o nome, para a linha da agenda continuar válida
+
+`--manter-original` guarda uma cópia `.original` antes de substituir, se você
+quiser comparar.
 
 ### 8. Agendar
 
 Acrescente uma linha em `agenda/agenda.csv`:
 ```
-arquivo,link,titulo,plataformas,data_sugerida,status
+arquivo,link,titulo,plataformas,data_sugerida,status,score,arquetipo
 ```
 
+**Mantenha o arquivo em CRLF.** Reescrever a agenda inteira só para trocar a
+quebra de linha enche o diff de ruído e esconde a mudança de verdade.
+
+`score` e `arquetipo` vêm do curador. Sem eles, a nota fica só no
+`decisoes/*.json` e a pergunta "a barra de 60 escolhe certo?" exige abrir dois
+arquivos e cruzar na mão — foi o que aconteceu com os 8 primeiros vídeos, cuja
+nota só existe no histórico de conversa do Bot 1, que o curador substituiu.
+A nota viaja junto do vídeo.
+
 O `link` é o que permite a checagem de duplicata antes de renderizar.
-Três plataformas por corte: TikTok, Shorts, Reels.
+
+**`status` só aceita estes quatro valores:**
+
+| Valor | O que significa | Quem escreve |
+|---|---|---|
+| `pronto` | renderizado e aprovado, esperando publicação | o lote |
+| `publicado` | já está no ar | o Gustavo, na mão |
+| `descartado` | impróprio — **nunca volta** | o inspetor ou o curador |
+| `pendente` | legado, antes dessa convenção | ninguém mais escreve |
+
+Linhas antigas, de antes das colunas `score` e `arquetipo`, ficam com esses
+dois campos vazios. **Não preencha de memória** — nota inventada é pior que
+nota ausente, porque entra na calibração como se fosse medida.
+
+Dois agentes gravam `descartado`, e nunca o mesmo link:
+
+- o **curador**, quando barra por nudez — esse clipe nem chega a ser montado
+- o **inspetor**, quando o vídeo montado cai num veto de descarte
+
+A etapa 6 do lote não regrava nenhum dos dois: duas mãos na mesma linha é
+como nasce agenda duplicada.
+
+`remontar` é veredito do inspetor, **não status de agenda** — por isso não
+está na tabela acima. O clipe continua elegível; só aquela
+montagem não presta. Gravar `remontar` como descarte queima material bom —
+foi o que aconteceu com o yayahuz na primeira rodada.
+
+**Cadência por plataforma**, não a mesma nas três: Shorts até 3 por dia,
+TikTok 1, Reels 1 ou 2. A conta anterior do TikTok levou restrição por
+postar 3 por dia sem aquecer.
 
 **Não publique sozinho.** As APIs de publicação dessas plataformas são
 restritas e instáveis; a postagem é manual ou pelo agendador nativo de cada

@@ -1,0 +1,26 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Banner,Impact,68,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,6,0,7,30,30,0,1
+Style: Leg,Arial,50,&H00FFFFFF,&H00FFFFFF,&H00000000,&HE0000000,1,0,0,0,100,100,0,0,3,14,0,2,60,60,55,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:31.00,Banner,,0,0,0,,{\an7\pos(0,1730)\bord0\shad0\1c&H000000&\1a&H00&\p1}m 0 0 l 1080 0 l 1080 160 l 0 160{\p0}
+Dialogue: 2,0:00:00.00,0:00:31.00,Banner,,0,0,0,,{\pos(30,520)}CONTROLE DESCONECTOU NA PESCA\NE O GRINGO SURTOU KKKKK
+Dialogue: 1,0:00:00.00,0:00:02.00,Leg,,0,0,0,,Ah, simplesmente do nada...
+Dialogue: 1,0:00:02.00,0:00:04.00,Leg,,0,0,0,,Puta que pariu! O cabo tá ligado!
+Dialogue: 1,0:00:04.00,0:00:06.00,Leg,,0,0,0,,Como assim, porra? "Desconectou o cabo"?!
+Dialogue: 1,0:00:06.00,0:00:10.00,Leg,,0,0,0,,Tá ligado! Seu lixo do caralho!
+Dialogue: 1,0:00:10.00,0:00:12.00,Leg,,0,0,0,,Controle de merda!
+Dialogue: 1,0:00:12.00,0:00:16.00,Leg,,0,0,0,,Como assim desconectado?\NEle tá ligado, porra!
+Dialogue: 1,0:00:16.00,0:00:20.00,Leg,,0,0,0,,Puta merda... que lixo do caralho!
+Dialogue: 1,0:00:20.00,0:00:24.00,Leg,,0,0,0,,Vai tomar no cu, Sony!\NSeus filhos da puta!
+Dialogue: 1,0:00:24.00,0:00:28.00,Leg,,0,0,0,,Eu não aguento mais, porra.\NNão aguento mais.
+Dialogue: 1,0:00:28.00,0:00:31.00,Leg,,0,0,0,,Essas pescarias do caralho!
