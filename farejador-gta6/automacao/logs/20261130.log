@@ -1,0 +1,36 @@
+ 
+===== 30/11/2026 16:11:05,96 ===== 
+Projeto: C:\Users\Kabum\OneDrive\Área de Trabalho\cortes gtaVI\farejador-gta6 
+[1/3] Coletando Twitch... 
+[i] Jogo: Grand Theft Auto VI (id 1867279146)
+[i] 995 clipes brutos nas ultimas 48h
+[ok] 47 BR + 60 internacionais -> entrada/candidatos.json
+[2/3] Coletando YouTube... 
+[ok] 0 BR + 0 internacionais -> entrada/candidatos_yt.json
+     Lipao Gamer / GTA 6 - Roubando o AEROPORTO da CIDADE! : sem heatmap (video novo demais ou com poucas visualizacoes)
+     Lipao Gamer / GTA 6 - Procurando CARROS DO VELOZES na : sem heatmap (video novo demais ou com poucas visualizacoes)
+     Lipao Gamer / GTA 6 - Invadido MANSÕES DE LUXO na cida: sem heatmap (video novo demais ou com poucas visualizacoes)
+     Lipao Gamer: 0 video(s) com heatmap
+     Loud Coringa: 0 video(s) com heatmap
+     Paulinho o LOKO: 0 video(s) com heatmap
+     BisteconeLive: 0 video(s) com heatmap
+[3/3] Chamando o Claude Code... 
+O lote rodou até o fim e saiu com **1 vídeo pronto**. Foram 2 renderizados e 1 reprovado pelo inspetor. Nada foi publicado.
+
+**Pronto para publicar**
+- `render/20261130_deadp47_reacao_controle-desconectou.mp4`: 30s, score 70, −14,4 LUFS. Está na agenda como `pronto`, sugerido para 01/12 nas três redes. Os textos estão em `textos/textos_20261130.md`.
+- Antes de postar, saiba que a parte de baixo do vídeo não tem gameplay: é a tela "controle desconectado" do PS5 do começo ao fim. A legenda em português tem palavrão pesado, o que é arriscado no TikTok enquanto a conta aquece.
+
+**Reprovado**
+- `20261130_yayahuz_fail_entregar-a-mala.mp4` (score 69) caiu no veto de enquadramento: meu recorte vertical decepou a dica de HUD "segure R2" na borda esquerda. O momento em si estava no vídeo.
+- O inspetor marcou o clipe como `descartado` na agenda, então ele nunca mais volta. Se quiser que eu refaça o recorte, tire essa linha na mão. O render reprovado continua em `render/`.
+- Não montei substituto. Todos os outros candidatos ficaram abaixo de 60 e o curador não escreveu título para nenhum deles. Pela regra, não baixei a barra.
+
+**O que precisa da sua atenção**
+- **Cota de transcrição:** o `lote_diario.md` diz 20 BR + 5 internacionais e o `CLAUDE.md` diz 10 + 5. Segui o `CLAUDE.md`. Vale corrigir um dos dois.
+- **`candidatos_transcritos.json`:** saiu só com os 15 transcritos; os outros candidatos ficaram apontando para `candidatos.json`. O ambiente não deixa rodar script Python avulso para montar a lista completa.
+- **Descartes por nudez:** o curador descartou 4 candidatos por nudez, mas eles não estão na agenda, porque só o inspetor grava `descartado` lá. Esses links podem voltar na próxima coleta.
+- **Transcrições antigas:** as de lotes anteriores estão em `brutos/transcricoes/`, não em `transcricoes/`. Não movi nada porque `brutos/` não se mexe.
+
+Gravei dois perfis novos de webcam em `perfis/streamers.json` (DeadP47_ e yayahuz). O relatório completo está em `automacao/ultimo_lote.md`.
+[ok] Lote concluido 30/11/2026 16:38:18,24 
